@@ -7,7 +7,7 @@ plugins {
 
 val groupId: String = (project.findProperty("GROUP") as String?) ?: "dev.licenseflow"
 val artifactId: String = (project.findProperty("ARTIFACT_ID") as String?) ?: "licenseflow-android"
-val versionName: String = (project.findProperty("VERSION_NAME") as String?) ?: "2.2.0"
+val versionName: String = (project.findProperty("VERSION_NAME") as String?) ?: "2.3.0"
 
 group = groupId
 version = versionName
