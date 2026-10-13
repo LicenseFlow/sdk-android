@@ -119,6 +119,7 @@ class LicenseFlowClient(
     private val client = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor(CanonicalEndpoints())
         .build()
     private val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
     private val cache = LruCache<String, JSONObject>(100)
