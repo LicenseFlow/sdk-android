@@ -114,11 +114,14 @@ data class ArtifactDownload(
 
 class LicenseFlowClient(
     private val apiKey: String,
-    private val baseUrl: String = "https://api.licenseflow.dev/v1"
+    private val baseUrl: String = "https://api.licenseflow.dev/v1",
+    auditLogEnabled: Boolean = false,
+    auditDirectory: java.io.File? = null
 ) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor(AuditLog(auditLogEnabled, auditDirectory))
         .addInterceptor(CanonicalEndpoints())
         .build()
     private val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
