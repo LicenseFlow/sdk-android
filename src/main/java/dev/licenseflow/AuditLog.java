@@ -26,7 +26,7 @@ public final class AuditLog implements Interceptor {
     public static String mask(String key) {
         if (key == null || key.isEmpty()) return "-";
         if (key.length() <= 4) return "****";
-        return "****-" + key.substring(key.length()-4);
+        return "****-" + key.substring(key.length()-4).replaceAll("[^A-Za-z0-9]", "_");
     }
     private static String safe(String value) {
         return value == null ? "-" : value.replaceAll("[^A-Za-z0-9._-]", "_").substring(0, Math.min(value.length(), 120));
@@ -53,7 +53,7 @@ public final class AuditLog implements Interceptor {
         synchronized (LOCK) {
             try {
                 Instant now = Instant.now(); String day = now.toString().substring(0,10);
-                String line = now + " | actor=app | action=" + safe(action) + " | license=" + safe(mask(key)) + " | result=" + (status >= 200 && status < 400 ? "ok" : "error") + " | status=" + (status == 0 ? "-" : status) + " | duration_ms=" + duration + " | request_id=" + safe(rid) + "\n";
+                String line = now + " | actor=app | action=" + safe(action) + " | license=" + mask(key) + " | result=" + (status >= 200 && status < 400 ? "ok" : "error") + " | status=" + (status == 0 ? "-" : status) + " | duration_ms=" + duration + " | request_id=" + safe(rid) + "\n";
                 Files.createDirectories(directory);
                 Path file = directory.resolve("licenseflow-audit-" + day + ".txt");
                 for (int i=1; Files.exists(file) && Files.size(file)>=10*1024*1024; i++) file=directory.resolve("licenseflow-audit-"+day+"."+i+".txt");
