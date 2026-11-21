@@ -15,12 +15,14 @@ class CanonicalEndpoints : Interceptor {
             "activate-license" to "/v1/licenses/activate",
             "deactivate-license" to "/v1/licenses/deactivate",
             "checkout-license" to "/v1/licenses/checkout",
+            "checkin-license" to "/v1/licenses/checkin",
             "lease-status" to "/v1/licenses/lease-status",
             "generate-offline-license" to "/v1/licenses/offline",
             "record-usage" to "/v1/usage/record",
             "resolve-entitlements" to "/v1/entitlements/resolve",
             "check-entitlement" to "/v1/entitlements/check",
             "authorize" to "/v1/access/authorize",
+            "mcp-gateway" to "/v1/mcp-gateway",
         )
 
         private val LEGACY = Regex("^/v1/(?:functions/v1/)?([a-z0-9-]+)$|^/functions/v1/([a-z0-9-]+)$")
