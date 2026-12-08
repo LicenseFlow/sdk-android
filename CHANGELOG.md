@@ -5,7 +5,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 Maven coordinates: `dev.licenseflow:licenseflow-android`
 
-## [2.4.0](https://github.com/Lade007/seamless-ux-studio/compare/sdk-android-vv2.3.0...sdk-android-vv2.4.0) (2026-12-07)
+## [2.4.0](https://github.com/Lade007/seamless-ux-studio/compare/sdk-android-vv2.3.0...sdk-android-vv2.4.0) (2026-12-08)
 
 
 ### Features
